@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anuel AA · Camino al Billón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --bg-2:#131217;
+    --surface:#17161d;
+    --surface-2:#1e1c25;
+    --line:#2a2833;
+    --gold:#c9a24b;
+    --gold-bright:#eccb7c;
+    --crimson:#b3122b;
+    --crimson-bright:#e0324f;
+    --text:#f1ede4;
+    --text-muted:#9c97a3;
+    --text-dim:#6b6772;
+    --spotify:#1ed760;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(201,162,75,0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(179,18,43,0.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  ::selection{background:var(--gold);color:#1a1608;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* ---------- HERO ---------- */
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--text-muted);margin-bottom:18px;flex-wrap:wrap;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--spotify);box-shadow:0 0 8px var(--spotify);flex:none;}
+  .eyebrow b{color:var(--gold-bright);font-weight:600;}
+  .eyebrow .sep{color:var(--line);}
+
+  h1.hero{
+    font-family:'Bebas Neue',sans-serif;
+    font-weight:400;
+    font-size:clamp(48px,9vw,104px);
+    line-height:.92;
+    letter-spacing:.01em;
+    margin:0 0 6px;
+    background:linear-gradient(180deg,#fbf3de 0%, var(--gold-bright) 45%, var(--gold) 78%, #8a6a24 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 40px rgba(201,162,75,0.25);
+  }
+  .hero-sub{
+    color:var(--text-muted);
+    font-size:15px;max-width:560px;line-height:1.55;margin:0 0 30px;
+  }
+  .hero-sub em{color:var(--text);font-style:normal;border-bottom:1px solid var(--crimson);}
+
+  .stat-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    margin-bottom:14px;
+  }
+  .stat{background:var(--surface);padding:18px 18px 16px;}
+  .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+  .stat .val{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,3.4vw,34px);letter-spacing:.01em;color:var(--text);}
+  .stat .val.gold{color:var(--gold-bright);}
+  .stat .sub{font-size:11px;color:var(--text-dim);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+  @media (max-width:720px){ .stat-row{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{margin-top:56px;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+  .section-head h2{
+    font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(26px,4vw,36px);
+    letter-spacing:.01em;margin:0;color:var(--text);
+  }
+  .section-head h2 span{color:var(--gold-bright);}
+  .section-note{font-size:12.5px;color:var(--text-dim);max-width:360px;line-height:1.5;}
+
+  /* ---------- PLAQUES (club del billón) ---------- */
+  .plaques{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:820px){ .plaques{grid-template-columns:1fr;} }
+  .plaque{
+    position:relative;border-radius:16px;padding:22px 20px 20px;
+    background:linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .plaque::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg, transparent 40%, rgba(201,162,75,0.14) 50%, transparent 60%);
+    pointer-events:none;
+  }
+  .plaque .rank{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);
+    letter-spacing:.1em;display:flex;align-items:center;gap:6px;margin-bottom:12px;
+  }
+  .plaque .rank svg{width:13px;height:13px;}
+  .plaque h3{
+    font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:.01em;
+    margin:0 0 14px;line-height:1.05;color:var(--text);min-height:30px;
+  }
+  .plaque .streams{
+    font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--gold-bright);
+    letter-spacing:-.01em;
+  }
+  .plaque .streams-lbl{font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+  .plaque .daily{
+    margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .plaque .daily b{color:var(--spotify);font-family:'JetBrains Mono',monospace;font-size:13px;}
+  .plaque .daily .l{font-size:11px;color:var(--text-dim);}
+
+  /* ---------- CAMINO CARDS ---------- */
+  .camino-list{display:flex;flex-direction:column;gap:10px;}
+  .cc{
+    display:grid;grid-template-columns:44px 1.6fr 1fr 1fr;gap:18px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;
+  }
+  .cc .pos{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--text-dim);}
+  .cc .info h4{margin:0 0 8px;font-size:15.5px;font-weight:700;color:var(--text);}
+  .cc .info .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--crimson-bright);border:1px solid rgba(179,18,43,.45);padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:middle;}
+  .bar-track{height:7px;border-radius:6px;background:var(--surface-2);overflow:hidden;position:relative;border:1px solid var(--line);}
+  .bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#7a5c1f,var(--gold) 55%,var(--gold-bright));}
+  .bar-meta{display:flex;justify-content:space-between;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-dim);}
+  .cc .metric{text-align:right;}
+  .cc .metric .n{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--text);}
+  .cc .metric .l{font-size:10px;color:var(--text-dim);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+  .cc .eta{text-align:right;}
+  .cc .eta .n{font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--gold-bright);letter-spacing:.02em;}
+  .cc .eta .l{font-size:10px;color:var(--text-dim);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+  @media (max-width:760px){
+    .cc{grid-template-columns:1fr;gap:10px;}
+    .cc .pos{display:none;}
+    .cc .metric,.cc .eta{text-align:left;}
+  }
+
+  /* ---------- TABLE ---------- */
+  .table-tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+  .search{
+    flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:9px;
+    padding:10px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:13.5px;outline:none;
+  }
+  .search:focus{border-color:var(--gold);}
+  .search::placeholder{color:var(--text-dim);}
+  .count-pill{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);white-space:nowrap;}
+
+  .table-scroll{
+    border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:560px;background:var(--surface);
+  }
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{
+    position:sticky;top:0;background:var(--surface-2);z-index:2;
+    text-align:left;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;user-select:none;
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  thead th:hover{color:var(--gold-bright);}
+  thead th.num{text-align:right;}
+  thead th .arrow{opacity:0;margin-left:4px;font-size:9px;}
+  thead th.active .arrow{opacity:1;color:var(--gold-bright);}
+  tbody td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:rgba(201,162,75,0.05);}
+  td.rank{font-family:'JetBrains Mono',monospace;color:var(--text-dim);width:38px;}
+  td.title{color:var(--text);font-weight:500;}
+  td.title .tag{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--crimson-bright);border:1px solid rgba(179,18,43,.4);padding:0 5px;border-radius:4px;margin-left:7px;}
+  td.num{text-align:right;font-family:'JetBrains Mono',monospace;color:var(--text);white-space:nowrap;}
+  td.num.streams{color:var(--gold-bright);font-weight:600;}
+  td.num.daily{color:var(--spotify);}
+  td.badge-cell{text-align:right;}
+  .billion-badge{
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#1a1608;
+    background:linear-gradient(90deg,var(--gold),var(--gold-bright));padding:2px 7px;border-radius:5px;font-weight:700;letter-spacing:.03em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  footer .col{max-width:520px;}
+  footer p{font-size:12px;line-height:1.7;color:var(--text-dim);margin:0 0 8px;}
+  footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35);}
+  footer .brand{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--text-muted);letter-spacing:.02em;}
+
+  .empty-row td{text-align:center;color:var(--text-dim);padding:30px;font-family:'JetBrains Mono',monospace;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">
+    <span class="dot"></span>
+    <b>SPOTIFY · DATOS EN VIVO (kworb.net)</b>
+    <span class="sep">/</span>
+    <span>ÚLTIMA ACTUALIZACIÓN: 6 de agosto de 2026</span>
+  </div>
+
+  <h1 class="hero">EL CAMINO<br>AL BILLÓN</h1>
+  <p class="hero-sub">Seguimiento de reproducciones de <em>Anuel AA</em> en Spotify — catálogo completo, canciones que ya cruzaron los 1,000,000,000 de streams y las que están en camino, con fecha estimada de llegada.</p>
+
+  <div class="stat-row">
+    <div class="stat">
+      <div class="lbl">Streams totales</div>
+      <div class="val gold">40,800,975,738</div>
+      <div class="sub">catálogo completo</div>
+    </div>
+    <div class="stat">
+      <div class="lbl">Reproducciones / día</div>
+      <div class="val">19,953,386</div>
+      <div class="sub">ritmo actual combinado</div>
+    </div>
+    <div class="stat">
+      <div class="lbl">Canciones rastreadas</div>
+      <div class="val">299</div>
+      <div class="sub">incluye features</div>
+    </div>
+    <div class="stat">
+      <div class="lbl">Club del billón</div>
+      <div class="val gold">3</div>
+      <div class="sub">canciones &gt; 1,000M</div>
+    </div>
+  </div>
+
+  <!-- ================= CLUB DEL BILLÓN ================= -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Club del <span>Billón</span></h2>
+      <div class="section-note">Canciones que ya superaron los 1,000,000,000 de reproducciones en Spotify.</div>
+    </div>
+    <div class="plaques" id="plaques"></div>
+  </div>
+
+  <!-- ================= CAMINO AL BILLÓN ================= -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Camino al <span>Billón</span></h2>
+      <div class="section-note">Las 8 canciones más cerca de la marca, ordenadas por fecha estimada de llegada según su ritmo diario actual.</div>
+    </div>
+    <div class="camino-list" id="camino"></div>
+  </div>
+
+  <!-- ================= RANKING COMPLETO ================= -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Ranking <span>Completo</span></h2>
+      <div class="section-note">Todo el catálogo rastreado por kworb.net. Busca por nombre o haz clic en un encabezado para ordenar.</div>
+    </div>
+    <div class="table-tools">
+      <input class="search" id="search" type="text" placeholder="Buscar canción…">
+      <span class="count-pill" id="countPill"></span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="idx" class="active">#<span class="arrow">▲</span></th>
+            <th data-key="title">Canción<span class="arrow">▲</span></th>
+            <th data-key="streams" class="num">Streams<span class="arrow">▲</span></th>
+            <th data-key="daily" class="num">Diarias<span class="arrow">▲</span></th>
+            <th data-key="pct" class="num">% del billón<span class="arrow">▲</span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <div class="col">
+      <div class="brand">ANUEL AA TRACKER</div>
+      <p>Fuente: <a href="https://kworb.net/spotify/artist/2R21vXR83lH98kGeO99Y66_songs.html" target="_blank" rel="noopener">kworb.net</a>, que agrega datos públicos de Spotify. Las fechas estimadas asumen que el promedio diario actual de cada canción se mantiene constante — es una proyección lineal, no una garantía: remixes, resurgimientos virales o el paso del tiempo pueden acelerar o frenar el ritmo real.</p>
+      <p>Este panel es una foto fija del momento de la consulta. Un artefacto no puede volver a consultar kworb.net por sí solo (restricción de seguridad del navegador), así que para refrescar los números solo pídemelo de nuevo — o usa la opción de tarea recurrente que verás junto a este mensaje si quieres que se actualice cada semana automáticamente.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script id="data-bundle" type="application/json">{"songs": [{"title": "China", "streams": 1417891548, "daily": 499972, "feature": false}, {"title": "Amanece", "streams": 1279357929, "daily": 668614, "feature": false}, {"title": "Sola (Remix)", "streams": 1062339189, "daily": 565175, "feature": false}, {"title": "Adicto (with Anuel AA & Ozuna)", "streams": 964276558, "daily": 448973, "feature": true, "remaining": 35723442, "days": 80, "eta": "2026-10-25", "pct": 96.43}, {"title": "Hasta Que Dios Diga", "streams": 954002854, "daily": 457933, "feature": false, "remaining": 45997146, "days": 101, "eta": "2026-11-15", "pct": 95.4}, {"title": "Ella Quiere Beber - Remix", "streams": 953901019, "daily": 270624, "feature": false, "remaining": 46098981, "days": 171, "eta": "2027-01-24", "pct": 95.39}, {"title": "Secreto", "streams": 920930722, "daily": 268790, "feature": false, "remaining": 79069278, "days": 295, "eta": "2027-05-28", "pct": 92.09}, {"title": "La Jeepeta - Remix", "streams": 769070409, "daily": 175106, "feature": true, "remaining": 230929591, "days": 1319, "eta": "2030-03-17", "pct": 76.91}, {"title": "MALA (feat. Anuel AA)", "streams": 764165749, "daily": 491549, "feature": true, "remaining": 235834251, "days": 480, "eta": "2027-11-29", "pct": 76.42}, {"title": "BEBE (feat. Anuel AA)", "streams": 727283320, "daily": 226738, "feature": true, "remaining": 272716680, "days": 1203, "eta": "2029-11-21", "pct": 72.73}, {"title": "Reloj", "streams": 726691861, "daily": 114276, "feature": true, "remaining": 273308139, "days": 2392, "eta": "2033-02-22", "pct": 72.67}, {"title": "Verte Ir", "streams": 662949298, "daily": 183906, "feature": true, "remaining": 337050702, "days": 1833, "eta": "2031-08-13", "pct": 66.29}, {"title": "Baila Baila Baila - Remix", "streams": 650252321, "daily": 306775, "feature": true, "remaining": 349747679, "days": 1141, "eta": "2029-09-20", "pct": 65.03}, {"title": "Otro Trago - Remix", "streams": 636358275, "daily": 133136, "feature": true, "remaining": 363641725, "days": 2732, "eta": "2034-01-28", "pct": 63.64}, {"title": "Quiere Beber", "streams": 555311332, "daily": 190005, "feature": false, "remaining": 444688668, "days": 2341, "eta": "2033-01-02", "pct": 55.53}, {"title": "Culpables", "streams": 540811069, "daily": 200813, "feature": true, "remaining": 459188931, "days": 2287, "eta": "2032-11-09", "pct": 54.08}, {"title": "Ley Seca", "streams": 532462753, "daily": 162398, "feature": true, "remaining": 467537247, "days": 2879, "eta": "2034-06-24", "pct": 53.25}, {"title": "La Llevo Al Cielo (Ft. Ñengo Flow)", "streams": 521426613, "daily": 167824, "feature": true, "remaining": 478573387, "days": 2852, "eta": "2034-05-28", "pct": 52.14}, {"title": "La Ocasión", "streams": 504133772, "daily": 265562, "feature": true, "remaining": 495866228, "days": 1868, "eta": "2031-09-17", "pct": 50.41}, {"title": "Adictiva", "streams": 502043989, "daily": 100530, "feature": true, "remaining": 497956011, "days": 4954, "eta": "2040-02-28", "pct": 50.2}, {"title": "Hipócrita", "streams": 498769549, "daily": 167177, "feature": false, "remaining": 501230451, "days": 2999, "eta": "2034-10-22", "pct": 49.88}, {"title": "Bubalu", "streams": 482730010, "daily": 123515, "feature": true, "remaining": 517269990, "days": 4188, "eta": "2038-01-23", "pct": 48.27}, {"title": "Cuando No Era Cantante RMX - Remix", "streams": 445678295, "daily": 1659350, "feature": true, "remaining": 554321705, "days": 335, "eta": "2027-07-07", "pct": 44.57}, {"title": "Me Gusta", "streams": 407372303, "daily": 72205, "feature": true, "remaining": 592627697, "days": 8208, "eta": "2049-01-25", "pct": 40.74}, {"title": "Aventura", "streams": 370543854, "daily": 108381, "feature": true, "remaining": 629456146, "days": 5808, "eta": "2042-07-01", "pct": 37.05}, {"title": "Tú No Lo Amas", "streams": 355289423, "daily": 427943, "feature": false, "remaining": 644710577, "days": 1507, "eta": "2030-09-21", "pct": 35.53}, {"title": "¿Qué Nos Pasó?", "streams": 353759105, "daily": 378466, "feature": false, "remaining": 646240895, "days": 1708, "eta": "2031-04-10", "pct": 35.38}, {"title": "Whine Up", "streams": 351931347, "daily": 33336, "feature": true, "remaining": 648068653, "days": 19441, "eta": "2079-10-28", "pct": 35.19}, {"title": "YOGURCITO REMIX (feat. Kris R., ROA)", "streams": 344199366, "daily": 596930, "feature": true, "remaining": 655800634, "days": 1099, "eta": "2029-08-09", "pct": 34.42}, {"title": "OA", "streams": 329402777, "daily": 137559, "feature": false, "remaining": 670597223, "days": 4875, "eta": "2039-12-11", "pct": 32.94}, {"title": "Asesina - Remix", "streams": 328974637, "daily": 99385, "feature": true, "remaining": 671025363, "days": 6752, "eta": "2045-01-30", "pct": 32.9}, {"title": "Mas Rica Que Ayer", "streams": 324522377, "daily": 74168, "feature": false, "remaining": 675477623, "days": 9108, "eta": "2051-07-14", "pct": 32.45}, {"title": "Fiel - Remix", "streams": 311927537, "daily": 57910, "feature": true, "remaining": 688072463, "days": 11882, "eta": "2059-02-16", "pct": 31.19}, {"title": "DEPORTIVO", "streams": 305783504, "daily": 251274, "feature": true, "remaining": 694216496, "days": 2763, "eta": "2034-02-28", "pct": 30.58}, {"title": "A Solas (Remix)", "streams": 305569276, "daily": 113179, "feature": true, "remaining": 694430724, "days": 6136, "eta": "2043-05-25", "pct": 30.56}, {"title": "Delincuente", "streams": 298831853, "daily": 132616, "feature": true, "remaining": 701168147, "days": 5288, "eta": "2041-01-27", "pct": 29.88}, {"title": "Diablita (feat. Anuel AA & Baby Rasta)", "streams": 296255389, "daily": 143214, "feature": true, "remaining": 703744611, "days": 4914, "eta": "2040-01-19", "pct": 29.63}, {"title": "Medusa", "streams": 290552010, "daily": 94176, "feature": true, "remaining": 709447990, "days": 7534, "eta": "2047-03-23", "pct": 29.06}, {"title": "Keii", "streams": 283852387, "daily": 50245, "feature": false, "remaining": 716147613, "days": 14254, "eta": "2065-08-15", "pct": 28.39}, {"title": "Está Cabrón Ser Yo", "streams": 283736004, "daily": 104138, "feature": true, "remaining": 716263996, "days": 6879, "eta": "2045-06-06", "pct": 28.37}, {"title": "Te Quemaste", "streams": 280828430, "daily": 37134, "feature": true, "remaining": 719171570, "days": 19367, "eta": "2079-08-15", "pct": 28.08}, {"title": "Esclava - Remix", "streams": 276870398, "daily": 78, "feature": true, "remaining": 723129602, "days": null, "eta": null, "pct": 27.69}, {"title": "Bebé", "streams": 271862705, "daily": 171452, "feature": true, "remaining": 728137295, "days": 4247, "eta": "2038-03-23", "pct": 27.19}, {"title": "BBY BOO - REMIX", "streams": 269262124, "daily": 103746, "feature": true, "remaining": 730737876, "days": 7044, "eta": "2045-11-18", "pct": 26.93}, {"title": "Ella Y Yo (feat. Farruko, Ozuna, Arcangel, Anuel AA, Bryant Myers, Kevin Roldan, Ñengo Flow, Alexis", "streams": 268090906, "daily": 176977, "feature": true, "remaining": 731909094, "days": 4136, "eta": "2037-12-02", "pct": 26.81}, {"title": "23 Preguntas", "streams": 260008316, "daily": 126859, "feature": false, "remaining": 739991684, "days": 5834, "eta": "2042-07-27", "pct": 26.0}, {"title": "LOCATION", "streams": 259383726, "daily": 64348, "feature": true, "remaining": 740616274, "days": 11510, "eta": "2058-02-09", "pct": 25.94}, {"title": "Brindemos", "streams": 257956861, "daily": 75931, "feature": false, "remaining": 742043139, "days": 9773, "eta": "2053-05-09", "pct": 25.8}, {"title": "Súbelo", "streams": 253436880, "daily": 60266, "feature": false, "remaining": 746563120, "days": 12388, "eta": "2060-07-06", "pct": 25.34}, {"title": "47 - Remix", "streams": 252539028, "daily": 149964, "feature": false, "remaining": 747460972, "days": 4985, "eta": "2040-03-30", "pct": 25.25}, {"title": "Reggaetonera", "streams": 240835099, "daily": 27141, "feature": false, "remaining": 759164901, "days": 27972, "eta": "2103-03-08", "pct": 24.08}, {"title": "Pa Ti Estoy", "streams": 230816878, "daily": 198109, "feature": true, "remaining": 769183122, "days": 3883, "eta": "2037-03-24", "pct": 23.08}, {"title": "Corazón Roto pt. 3", "streams": 228564895, "daily": 124441, "feature": true, "remaining": 771435105, "days": 6200, "eta": "2043-07-28", "pct": 22.86}, {"title": "Fantasias - Remix", "streams": 216250915, "daily": 39211, "feature": true, "remaining": 783749085, "days": 19988, "eta": "2081-04-27", "pct": 21.63}, {"title": "Yeezy", "streams": 209937775, "daily": 86818, "feature": false, "remaining": 790062225, "days": 9101, "eta": "2051-07-07", "pct": 20.99}, {"title": "Delincuente", "streams": 201243972, "daily": 54821, "feature": true, "remaining": 798756028, "days": 14571, "eta": "2066-06-28", "pct": 20.12}, {"title": "PACTO (feat. Bryant Myers & Dei V) - Remix", "streams": 197368445, "daily": 132634, "feature": true, "remaining": 802631555, "days": 6052, "eta": "2043-03-02", "pct": 19.74}, {"title": "Tu Me Enamoraste - Remix", "streams": 196298974, "daily": 92821, "feature": true, "remaining": 803701026, "days": 8659, "eta": "2050-04-21", "pct": 19.63}, {"title": "Follow", "streams": 186910657, "daily": 54104, "feature": true, "remaining": 813089343, "days": 15029, "eta": "2067-09-29", "pct": 18.69}, {"title": "Bandolera", "streams": 184104671, "daily": 70148, "feature": false, "remaining": 815895329, "days": 11632, "eta": "2058-06-11", "pct": 18.41}, {"title": "Narcos", "streams": 176630334, "daily": 51396, "feature": false, "remaining": 823369666, "days": 16021, "eta": "2070-06-17", "pct": 17.66}, {"title": "Tu No Metes Cabra - Remix", "streams": 175681811, "daily": 62610, "feature": true, "remaining": 824318189, "days": 13166, "eta": "2062-08-23", "pct": 17.57}, {"title": "Ayer 2 (feat. Dj Nelson, J Balvin, Nicky Jam, Cosculluela)", "streams": 175436006, "daily": 66732, "feature": false, "remaining": 824563994, "days": 12357, "eta": "2060-06-05", "pct": 17.54}, {"title": "Don Don", "streams": 173559816, "daily": 24855, "feature": true, "remaining": 826440184, "days": 33251, "eta": "2117-08-20", "pct": 17.36}, {"title": "Nacimos Pa Morir (feat. Jory Boy)", "streams": 172994908, "daily": 200341, "feature": false, "remaining": 827005092, "days": 4128, "eta": "2037-11-24", "pct": 17.3}, {"title": "El Manual", "streams": 172258296, "daily": 29253, "feature": false, "remaining": 827741704, "days": 28296, "eta": "2104-01-26", "pct": 17.23}, {"title": "Ella y Yo (feat. Farruko, Tempo, Anuel AA, Almighty & Bryant Myers)", "streams": 171867909, "daily": 90453, "feature": true, "remaining": 828132091, "days": 9156, "eta": "2051-08-31", "pct": 17.19}, {"title": "Familia (with Anuel Aa, feat. Bantu) - Spider-Man: Into the Spider-Verse", "streams": 167630938, "daily": 25740, "feature": true, "remaining": 832369062, "days": 32338, "eta": "2115-02-19", "pct": 16.76}, {"title": "Esa Cruz", "streams": 164300715, "daily": 117872, "feature": false, "remaining": 835699285, "days": 7090, "eta": "2046-01-03", "pct": 16.43}, {"title": "No Love", "streams": 164173564, "daily": 177744, "feature": false, "remaining": 835826436, "days": 4703, "eta": "2039-06-22", "pct": 16.42}, {"title": "Jangueo", "streams": 158251831, "daily": 31055, "feature": false, "remaining": 841748169, "days": 27106, "eta": "2100-10-23", "pct": 15.83}, {"title": "Ayer", "streams": 152033945, "daily": 115692, "feature": false, "remaining": 847966055, "days": 7330, "eta": "2046-08-31", "pct": 15.2}, {"title": "Antes", "streams": 151850484, "daily": 24769, "feature": false, "remaining": 848149516, "days": 34243, "eta": "2120-05-08", "pct": 15.19}, {"title": "Esta Cabron (Remix)", "streams": 146201573, "daily": 82782, "feature": true, "remaining": 853798427, "days": 10314, "eta": "2054-11-01", "pct": 14.62}, {"title": "SERIO CON ESE Q", "streams": 145635039, "daily": 137324, "feature": true, "remaining": 854364961, "days": 6222, "eta": "2043-08-19", "pct": 14.56}, {"title": "North Carolina", "streams": 144140442, "daily": 35158, "feature": false, "remaining": 855859558, "days": 24344, "eta": "2093-03-31", "pct": 14.41}, {"title": "Gan-Ga - Remix", "streams": 142485786, "daily": 49554, "feature": true, "remaining": 857514214, "days": 17305, "eta": "2073-12-22", "pct": 14.25}, {"title": "La Bella y La Bestia", "streams": 142334779, "daily": 135316, "feature": false, "remaining": 857665221, "days": 6339, "eta": "2043-12-14", "pct": 14.23}, {"title": "EL NENE", "streams": 140987805, "daily": 68485, "feature": false, "remaining": 859012195, "days": 12544, "eta": "2060-12-09", "pct": 14.1}, {"title": "Fútbol & Rumba (feat. Enrique Iglesias)", "streams": 140965721, "daily": 19081, "feature": false, "remaining": 859034279, "days": 45021, "eta": "2149-11-10", "pct": 14.1}, {"title": "Soldado Y Profeta (feat. Ozuna, Almighty, Kendo & Ñengo Flow)", "streams": 137285793, "daily": 118710, "feature": false, "remaining": 862714207, "days": 7268, "eta": "2046-06-30", "pct": 13.73}, {"title": "Pensando en Ti", "streams": 134446539, "daily": 38529, "feature": false, "remaining": 865553461, "days": 22465, "eta": "2088-02-07", "pct": 13.44}, {"title": "Dices Que Te Vas", "streams": 131235753, "daily": 42993, "feature": true, "remaining": 868764247, "days": 20208, "eta": "2081-12-03", "pct": 13.12}, {"title": "No Te Veo - Remix", "streams": 128120506, "daily": 17796, "feature": true, "remaining": 871879494, "days": 48994, "eta": "2160-09-26", "pct": 12.81}, {"title": "Sur y Norte", "streams": 126127294, "daily": 39921, "feature": true, "remaining": 873872706, "days": 21891, "eta": "2086-07-13", "pct": 12.61}, {"title": "MIRAME REMIX", "streams": 125319881, "daily": 91936, "feature": true, "remaining": 874680119, "days": 9515, "eta": "2052-08-24", "pct": 12.53}, {"title": "Naturaleza", "streams": 123735382, "daily": 48844, "feature": false, "remaining": 876264618, "days": 17941, "eta": "2075-09-19", "pct": 12.37}, {"title": "Con Silenciador", "streams": 122944020, "daily": 30026, "feature": true, "remaining": 877055980, "days": 29210, "eta": "2106-07-28", "pct": 12.29}, {"title": "Te Necesito", "streams": 118029835, "daily": 64355, "feature": false, "remaining": 881970165, "days": 13705, "eta": "2064-02-13", "pct": 11.8}, {"title": "Kilerito", "streams": 118024699, "daily": 71274, "feature": true, "remaining": 881975301, "days": 12375, "eta": "2060-06-23", "pct": 11.8}, {"title": "Supuestamente", "streams": 116093918, "daily": 29797, "feature": true, "remaining": 883906082, "days": 29665, "eta": "2107-10-26", "pct": 11.61}, {"title": "Na' Nuevo", "streams": 111851744, "daily": 40451, "feature": false, "remaining": 888148256, "days": 21957, "eta": "2086-09-17", "pct": 11.19}, {"title": "WYA REMIX BLACK AND YELLOW (feat. Pirlo)", "streams": 111765414, "daily": 69955, "feature": true, "remaining": 888234586, "days": 12698, "eta": "2061-05-12", "pct": 11.18}, {"title": "Cambio", "streams": 111084139, "daily": 35207, "feature": true, "remaining": 888915861, "days": 25249, "eta": "2095-09-22", "pct": 11.11}, {"title": "Uptown Vibes (feat. Fabolous & Anuel AA)", "streams": 107715300, "daily": 9609, "feature": true, "remaining": 892284700, "days": 92860, "eta": "2280-11-02", "pct": 10.77}, {"title": "Controla", "streams": 107294165, "daily": 15875, "feature": true, "remaining": 892705835, "days": 56234, "eta": "2180-07-23", "pct": 10.73}, {"title": "Mejor Que Yo", "streams": 107109258, "daily": 30514, "feature": false, "remaining": 892890742, "days": 29262, "eta": "2106-09-18", "pct": 10.71}, {"title": "Anuel AA: Bzrp Music Sessions, Vol. 46/66", "streams": 107054266, "daily": 27846, "feature": true, "remaining": 892945734, "days": 32068, "eta": "2114-05-25", "pct": 10.71}, {"title": "VVS SWITCH (feat. Luar La L & CDobleta) - Remix", "streams": 107023468, "daily": 72320, "feature": true, "remaining": 892976532, "days": 12348, "eta": "2060-05-27", "pct": 10.7}, {"title": "Guayo", "streams": 106246181, "daily": 20055, "feature": true, "remaining": 893753819, "days": 44566, "eta": "2148-08-12", "pct": 10.62}, {"title": "En El Castillo", "streams": 106022268, "daily": 95685, "feature": false, "remaining": 893977732, "days": 9343, "eta": "2052-03-05", "pct": 10.6}, {"title": "Triste Verano", "streams": 98605103, "daily": 22491, "feature": true, "remaining": 901394897, "days": 40079, "eta": "2136-04-30", "pct": 9.86}, {"title": "LHNA (with Anuel AA)", "streams": 97729424, "daily": 40002, "feature": true, "remaining": 902270576, "days": 22556, "eta": "2088-05-08", "pct": 9.77}, {"title": "1942", "streams": 97090259, "daily": 59781, "feature": false, "remaining": 902909741, "days": 15104, "eta": "2067-12-13", "pct": 9.71}, {"title": "No Me Ame", "streams": 95969726, "daily": 11585, "feature": true, "remaining": 904030274, "days": 78035, "eta": "2240-04-01", "pct": 9.6}, {"title": "Mcgregor", "streams": 94459455, "daily": 54938, "feature": false, "remaining": 905540545, "days": 16483, "eta": "2071-09-22", "pct": 9.45}, {"title": "Así Soy Yo", "streams": 93508302, "daily": 20093, "feature": false, "remaining": 906491698, "days": 45115, "eta": "2150-02-12", "pct": 9.35}, {"title": "Monstruo", "streams": 93290593, "daily": 80450, "feature": false, "remaining": 906709407, "days": 11271, "eta": "2057-06-15", "pct": 9.33}, {"title": "Mercedes Tintia", "streams": 91666320, "daily": 22551, "feature": false, "remaining": 908333680, "days": 40280, "eta": "2136-11-17", "pct": 9.17}, {"title": "Sola & Vacía", "streams": 91618738, "daily": 9573, "feature": true, "remaining": 908381262, "days": 94890, "eta": "2286-05-25", "pct": 9.16}, {"title": "Brother", "streams": 90984974, "daily": 39956, "feature": false, "remaining": 909015026, "days": 22751, "eta": "2088-11-19", "pct": 9.1}, {"title": "Unica - Remix", "streams": 90970231, "daily": 20081, "feature": true, "remaining": 909029769, "days": 45269, "eta": "2150-07-16", "pct": 9.1}, {"title": "Espina", "streams": 89964235, "daily": 29211, "feature": false, "remaining": 910035765, "days": 31154, "eta": "2111-11-23", "pct": 9.0}, {"title": "Gan-Ga", "streams": 89611180, "daily": 16982, "feature": true, "remaining": 910388820, "days": 53610, "eta": "2173-05-17", "pct": 8.96}, {"title": "BAD BOY", "streams": 89028101, "daily": 27316, "feature": true, "remaining": 910971899, "days": 33350, "eta": "2117-11-27", "pct": 8.9}, {"title": "Dictadura", "streams": 86793053, "daily": 13328, "feature": false, "remaining": 913206947, "days": 68518, "eta": "2214-03-12", "pct": 8.68}, {"title": "Sola", "streams": 83942021, "daily": 76764, "feature": false, "remaining": 916057979, "days": 11934, "eta": "2059-04-09", "pct": 8.39}, {"title": "Diosa - Remix", "streams": 81863282, "daily": 29626, "feature": true, "remaining": 918136718, "days": 30991, "eta": "2111-06-13", "pct": 8.19}, {"title": "Maliante Hp", "streams": 81581954, "daily": 42832, "feature": false, "remaining": 918418046, "days": 21443, "eta": "2085-04-21", "pct": 8.16}, {"title": "TE CANTO BAJITO", "streams": 80467312, "daily": 142536, "feature": true, "remaining": 919532688, "days": 6452, "eta": "2044-04-05", "pct": 8.05}, {"title": "Modo de Avión", "streams": 80063950, "daily": 23680, "feature": false, "remaining": 919936050, "days": 38849, "eta": "2132-12-17", "pct": 8.01}, {"title": "23", "streams": 79346291, "daily": 29600, "feature": true, "remaining": 920653709, "days": 31104, "eta": "2111-10-04", "pct": 7.93}, {"title": "Leyenda", "streams": 79219484, "daily": 21422, "feature": false, "remaining": 920780516, "days": 42983, "eta": "2144-04-12", "pct": 7.92}, {"title": "LOKiTA", "streams": 79155280, "daily": 92083, "feature": true, "remaining": 920844720, "days": 10001, "eta": "2053-12-23", "pct": 7.92}, {"title": "Elegí (feat. Farruko, Anuel AA, Sech, Dímelo Flow & Justin Quiles) - Remix", "streams": 78466806, "daily": 11119, "feature": true, "remaining": 921533194, "days": 82880, "eta": "2253-07-07", "pct": 7.85}, {"title": "Ceniza En Cenicero", "streams": 77006463, "daily": 26923, "feature": false, "remaining": 922993537, "days": 34283, "eta": "2120-06-17", "pct": 7.7}, {"title": "3 de Abril", "streams": 76780420, "daily": 29080, "feature": false, "remaining": 923219580, "days": 31748, "eta": "2113-07-09", "pct": 7.68}, {"title": "Little Demon", "streams": 76241039, "daily": 117591, "feature": false, "remaining": 923758961, "days": 7856, "eta": "2048-02-08", "pct": 7.62}, {"title": "Pasado y Presente", "streams": 76214041, "daily": 10985, "feature": true, "remaining": 923785959, "days": 84096, "eta": "2256-11-04", "pct": 7.62}, {"title": "MI EXXX", "streams": 70544153, "daily": 16296, "feature": true, "remaining": 929455847, "days": 57036, "eta": "2182-10-03", "pct": 7.05}, {"title": "DURO", "streams": 69927624, "daily": 24726, "feature": true, "remaining": 930072376, "days": 37616, "eta": "2129-08-02", "pct": 6.99}, {"title": "La Bebe - Remix", "streams": 68777421, "daily": 12063, "feature": false, "remaining": 931222579, "days": 77197, "eta": "2237-12-15", "pct": 6.88}, {"title": "Los Dioses", "streams": 66360548, "daily": 10518, "feature": false, "remaining": 933639452, "days": 88766, "eta": "2269-08-18", "pct": 6.64}, {"title": "47", "streams": 65570936, "daily": 47401, "feature": false, "remaining": 934429064, "days": 19714, "eta": "2080-07-27", "pct": 6.56}, {"title": "Los Intocables", "streams": 63493783, "daily": 21549, "feature": true, "remaining": 936506217, "days": 43460, "eta": "2145-08-02", "pct": 6.35}, {"title": "La Máquina", "streams": 63186993, "daily": 8139, "feature": false, "remaining": 936813007, "days": 115102, "eta": "2341-09-26", "pct": 6.32}, {"title": "No Forcen", "streams": 63175006, "daily": 28217, "feature": false, "remaining": 936824994, "days": 33201, "eta": "2117-07-01", "pct": 6.32}, {"title": "Ven y Hazlo Tú (feat. Arcángel)", "streams": 62634583, "daily": 8530, "feature": true, "remaining": 937365417, "days": 109891, "eta": "2327-06-21", "pct": 6.26}, {"title": "Nosotros", "streams": 62237055, "daily": 40928, "feature": false, "remaining": 937762945, "days": 22913, "eta": "2089-04-30", "pct": 6.22}, {"title": "Tentandome", "streams": 61564988, "daily": 42869, "feature": true, "remaining": 938435012, "days": 21891, "eta": "2086-07-13", "pct": 6.16}, {"title": "Luces Tenues", "streams": 61542062, "daily": 21247, "feature": false, "remaining": 938457938, "days": 44169, "eta": "2147-07-12", "pct": 6.15}, {"title": "Las Jordan", "streams": 61110961, "daily": 30429, "feature": false, "remaining": 938889039, "days": 30856, "eta": "2111-01-29", "pct": 6.11}, {"title": "Del Kilo", "streams": 60367829, "daily": 34923, "feature": false, "remaining": 939632171, "days": 26906, "eta": "2100-04-06", "pct": 6.04}, {"title": "BRRR", "streams": 59323009, "daily": 29362, "feature": false, "remaining": 940676991, "days": 32038, "eta": "2114-04-25", "pct": 5.93}, {"title": "Toki", "streams": 57900655, "daily": 30253, "feature": true, "remaining": 942099345, "days": 31141, "eta": "2111-11-10", "pct": 5.79}, {"title": "Bandido", "streams": 57745989, "daily": 16305, "feature": false, "remaining": 942254011, "days": 57790, "eta": "2184-10-26", "pct": 5.77}, {"title": "Las Babys Me Llaman", "streams": 57597974, "daily": 46467, "feature": true, "remaining": 942402026, "days": 20282, "eta": "2082-02-15", "pct": 5.76}, {"title": "Si Tu Me Busca", "streams": 56947158, "daily": 22187, "feature": false, "remaining": 943052842, "days": 42505, "eta": "2142-12-21", "pct": 5.69}, {"title": "Diablo, Qué Chimba", "streams": 56574953, "daily": 7077, "feature": true, "remaining": 943425047, "days": 133309, "eta": "2391-08-02", "pct": 5.66}, {"title": "Baby", "streams": 56520185, "daily": 5589, "feature": false, "remaining": 943479815, "days": 168811, "eta": "2488-10-13", "pct": 5.65}, {"title": "RD", "streams": 56255172, "daily": 36242, "feature": false, "remaining": 943744828, "days": 26041, "eta": "2097-11-22", "pct": 5.63}, {"title": "BUENOS DIAS (feat. Tury, GeezyDee, CARABIN3)", "streams": 55240367, "daily": 128368, "feature": true, "remaining": 944759633, "days": 7360, "eta": "2046-09-30", "pct": 5.52}, {"title": "Razones", "streams": 54331900, "daily": 21540, "feature": true, "remaining": 945668100, "days": 43903, "eta": "2146-10-19", "pct": 5.43}, {"title": "Si Yo Me Muero", "streams": 54321082, "daily": 20083, "feature": false, "remaining": 945678918, "days": 47089, "eta": "2155-07-10", "pct": 5.43}, {"title": "No Te Quieren Conmigo - Remix", "streams": 53957243, "daily": 32764, "feature": true, "remaining": 946042757, "days": 28875, "eta": "2105-08-27", "pct": 5.4}, {"title": "Que Se Joda", "streams": 53750408, "daily": 7163, "feature": false, "remaining": 946249592, "days": 132103, "eta": "2388-04-13", "pct": 5.38}, {"title": "Ayer - Remix", "streams": 52635872, "daily": 9324, "feature": false, "remaining": 947364128, "days": 101605, "eta": "2304-10-13", "pct": 5.26}, {"title": "Exit", "streams": 52618712, "daily": 30096, "feature": false, "remaining": 947381288, "days": 31479, "eta": "2112-10-13", "pct": 5.26}, {"title": "Coronamos", "streams": 52377472, "daily": 35101, "feature": true, "remaining": 947622528, "days": 26998, "eta": "2100-07-07", "pct": 5.24}, {"title": "El Problema", "streams": 52139257, "daily": 14179, "feature": false, "remaining": 947860743, "days": 66850, "eta": "2209-08-17", "pct": 5.21}, {"title": "Dime Tú", "streams": 51962458, "daily": 16322, "feature": false, "remaining": 948037542, "days": 58084, "eta": "2185-08-16", "pct": 5.2}, {"title": "Armao 100pre Andamos", "streams": 51075672, "daily": 22888, "feature": false, "remaining": 948924328, "days": 41460, "eta": "2140-02-10", "pct": 5.11}, {"title": "Seduceme", "streams": 50854013, "daily": 46230, "feature": false, "remaining": 949145987, "days": 20531, "eta": "2082-10-22", "pct": 5.09}, {"title": "Culpable Remix (feat. Anuel AA, Kevin Roldan, Bryant Myers, Noriel & Darkiel)", "streams": 50596576, "daily": 57637, "feature": true, "remaining": 949403424, "days": 16473, "eta": "2071-09-12", "pct": 5.06}, {"title": "Malo", "streams": 50250182, "daily": 10848, "feature": false, "remaining": 949749818, "days": 87551, "eta": "2266-04-21", "pct": 5.03}, {"title": "Si Tu Quiere", "streams": 49172884, "daily": 33539, "feature": true, "remaining": 950827116, "days": 28350, "eta": "2104-03-20", "pct": 4.92}, {"title": "Por Mi Reggae Muero 2020", "streams": 48887860, "daily": 5140, "feature": true, "remaining": 951112140, "days": 185042, "eta": "2533-03-23", "pct": 4.89}, {"title": "Sufro", "streams": 48864888, "daily": 40448, "feature": false, "remaining": 951135112, "days": 23516, "eta": "2090-12-24", "pct": 4.89}, {"title": "YES", "streams": 48691293, "daily": 3999, "feature": true, "remaining": 951308707, "days": 237887, "eta": "2677-11-28", "pct": 4.87}, {"title": "Antes y Después", "streams": 48532209, "daily": 17668, "feature": false, "remaining": 951467791, "days": 53853, "eta": "2174-01-15", "pct": 4.85}, {"title": "La 2blea", "streams": 47908308, "daily": 16989, "feature": false, "remaining": 952091692, "days": 56042, "eta": "2180-01-13", "pct": 4.79}, {"title": "Tacos Gucci", "streams": 47765794, "daily": 12222, "feature": false, "remaining": 952234206, "days": 77912, "eta": "2239-11-30", "pct": 4.78}, {"title": "Snap Chat - Remix", "streams": 47262890, "daily": 19922, "feature": true, "remaining": 952737110, "days": 47824, "eta": "2157-07-14", "pct": 4.73}, {"title": "Ferrari", "streams": 46867772, "daily": 4943, "feature": false, "remaining": 953132228, "days": 192825, "eta": "2554-07-14", "pct": 4.69}, {"title": "Pin", "streams": 46506716, "daily": 18274, "feature": false, "remaining": 953493284, "days": 52178, "eta": "2169-06-15", "pct": 4.65}, {"title": "Nubes Negras", "streams": 45823187, "daily": 16406, "feature": false, "remaining": 954176813, "days": 58161, "eta": "2185-11-01", "pct": 4.58}, {"title": "100", "streams": 45224345, "daily": 6649, "feature": false, "remaining": 954775655, "days": 143597, "eta": "2419-10-02", "pct": 4.52}, {"title": "Cristiniando", "streams": 44935313, "daily": 19838, "feature": true, "remaining": 955064687, "days": 48144, "eta": "2158-05-30", "pct": 4.49}, {"title": "Nena Buena", "streams": 44610351, "daily": 5847, "feature": false, "remaining": 955389649, "days": 163399, "eta": "2473-12-19", "pct": 4.46}, {"title": "Somo o No Somos", "streams": 43921922, "daily": 6947, "feature": false, "remaining": 956078078, "days": 137625, "eta": "2403-05-27", "pct": 4.39}, {"title": "Los Illuminaty", "streams": 43681479, "daily": 15296, "feature": true, "remaining": 956318521, "days": 62521, "eta": "2197-10-09", "pct": 4.37}, {"title": "Rojo", "streams": 43437232, "daily": 10084, "feature": true, "remaining": 956562768, "days": 94860, "eta": "2286-04-25", "pct": 4.34}, {"title": "Liberace", "streams": 43176270, "daily": 13000, "feature": true, "remaining": 956823730, "days": 73602, "eta": "2228-02-11", "pct": 4.32}, {"title": "Llorando en un Ferrari", "streams": 42207287, "daily": 8422, "feature": false, "remaining": 957792713, "days": 113726, "eta": "2337-12-20", "pct": 4.22}, {"title": "La Maria", "streams": 42161728, "daily": 630, "feature": false, "remaining": 957838272, "days": null, "eta": null, "pct": 4.22}, {"title": "Estrés Postraumático", "streams": 40117145, "daily": 10267, "feature": false, "remaining": 959882855, "days": 93493, "eta": "2282-07-28", "pct": 4.01}, {"title": "Que Sería", "streams": 39324662, "daily": 5414, "feature": false, "remaining": 960675338, "days": 177443, "eta": "2512-06-02", "pct": 3.93}, {"title": "Última Canción", "streams": 39118249, "daily": 21244, "feature": false, "remaining": 960881751, "days": 45231, "eta": "2150-06-08", "pct": 3.91}, {"title": "¿Los Hombres No Lloran?", "streams": 38802810, "daily": 10540, "feature": false, "remaining": 961197190, "days": 91196, "eta": "2276-04-13", "pct": 3.88}, {"title": "Las mas bonitas son p#tas", "streams": 38349400, "daily": 1056315, "feature": false, "remaining": 961650600, "days": 911, "eta": "2029-02-02", "pct": 3.83}, {"title": "Vibra", "streams": 37853081, "daily": 10984, "feature": false, "remaining": 962146919, "days": 87596, "eta": "2266-06-05", "pct": 3.79}, {"title": "Conversacion Con Dios", "streams": 37852881, "daily": 30579, "feature": false, "remaining": 962147119, "days": 31465, "eta": "2112-09-29", "pct": 3.79}, {"title": "Podemos Repetirlo (Remix)", "streams": 37418360, "daily": 15270, "feature": true, "remaining": 962581640, "days": 63038, "eta": "2199-03-10", "pct": 3.74}, {"title": "Diamantes en Mis Dientes", "streams": 36899141, "daily": 14306, "feature": false, "remaining": 963100859, "days": 67322, "eta": "2210-12-02", "pct": 3.69}, {"title": "Portate Bonito", "streams": 36889096, "daily": 33943, "feature": false, "remaining": 963110904, "days": 28375, "eta": "2104-04-14", "pct": 3.69}, {"title": "Por Ley", "streams": 35940787, "daily": 2692, "feature": false, "remaining": 964059213, "days": null, "eta": null, "pct": 3.59}, {"title": "Real Hasta la Muerte", "streams": 35226913, "daily": 13768, "feature": false, "remaining": 964773087, "days": 70074, "eta": "2218-06-15", "pct": 3.52}, {"title": "Check", "streams": 34731411, "daily": 20461, "feature": false, "remaining": 965268589, "days": 47177, "eta": "2155-10-06", "pct": 3.47}, {"title": "Rifles Rusos", "streams": 34295473, "daily": 6923, "feature": false, "remaining": 965704527, "days": 139493, "eta": "2408-07-07", "pct": 3.43}, {"title": "Baby Demon", "streams": 34190121, "daily": 28730, "feature": false, "remaining": 965809879, "days": 33617, "eta": "2118-08-21", "pct": 3.42}, {"title": "Teteo", "streams": 34073930, "daily": 21128, "feature": false, "remaining": 965926070, "days": 45718, "eta": "2151-10-08", "pct": 3.41}, {"title": "Whoopty (Latin Mix) [feat. Anuel AA and Ozuna]", "streams": 33782288, "daily": 5920, "feature": true, "remaining": 966217712, "days": 163213, "eta": "2473-06-16", "pct": 3.38}, {"title": "Como Es - Remix", "streams": 33592471, "daily": 26002, "feature": true, "remaining": 966407529, "days": 37167, "eta": "2128-05-10", "pct": 3.36}, {"title": "Nunca", "streams": 32887616, "daily": 8422, "feature": false, "remaining": 967112384, "days": 114832, "eta": "2340-12-30", "pct": 3.29}, {"title": "Tocándote", "streams": 32643618, "daily": 6809, "feature": false, "remaining": 967356382, "days": 142071, "eta": "2415-07-29", "pct": 3.26}, {"title": "Cuentale", "streams": 32084828, "daily": 39981, "feature": true, "remaining": 967915172, "days": 24210, "eta": "2092-11-17", "pct": 3.21}, {"title": "Me Quieren Matar (feat. Kendo Kaponi, Farruko, Ozuna, Cosculluela, Anuel Aa, Juanka, Pacho & Noriel", "streams": 31611797, "daily": 20247, "feature": true, "remaining": 968388203, "days": 47829, "eta": "2157-07-19", "pct": 3.16}, {"title": "Una Palabra", "streams": 31515027, "daily": 15083, "feature": false, "remaining": 968484973, "days": 64211, "eta": "2202-05-27", "pct": 3.15}, {"title": "Maliante Hp", "streams": 31495500, "daily": 21197, "feature": false, "remaining": 968504500, "days": 45691, "eta": "2151-09-11", "pct": 3.15}, {"title": "Rick Flair", "streams": 31334074, "daily": 11413, "feature": false, "remaining": 968665926, "days": 84874, "eta": "2258-12-22", "pct": 3.13}, {"title": "Municiones", "streams": 31154372, "daily": 8858, "feature": false, "remaining": 968845628, "days": 109376, "eta": "2326-01-22", "pct": 3.12}, {"title": "Patek", "streams": 30293904, "daily": 2738, "feature": true, "remaining": 969706096, "days": null, "eta": null, "pct": 3.03}, {"title": "Los De Siempre", "streams": 29639116, "daily": 6183, "feature": false, "remaining": 970360884, "days": 156941, "eta": "2456-04-14", "pct": 2.96}, {"title": "300", "streams": 28996477, "daily": 11491, "feature": false, "remaining": 971003523, "days": 84502, "eta": "2257-12-15", "pct": 2.9}, {"title": "No Soy Romantico", "streams": 28825119, "daily": 33807, "feature": false, "remaining": 971174881, "days": 28728, "eta": "2105-04-02", "pct": 2.88}, {"title": "1ro", "streams": 28807242, "daily": 18371, "feature": false, "remaining": 971192758, "days": 52866, "eta": "2171-05-04", "pct": 2.88}, {"title": "Hoodie", "streams": 28803903, "daily": 8288, "feature": false, "remaining": 971196097, "days": 117181, "eta": "2347-06-06", "pct": 2.88}, {"title": "Presidentes Muertos", "streams": 28633482, "daily": 6484, "feature": true, "remaining": 971366518, "days": 149810, "eta": "2436-10-05", "pct": 2.86}, {"title": "Nunca Sapo", "streams": 28061083, "daily": 12119, "feature": false, "remaining": 971938917, "days": 80200, "eta": "2246-03-06", "pct": 2.81}, {"title": "Mi Vieja", "streams": 27581593, "daily": 5644, "feature": false, "remaining": 972418407, "days": 172293, "eta": "2498-04-26", "pct": 2.76}, {"title": "ARCOBALENO (feat. Anuel AA)", "streams": 27335439, "daily": 92285, "feature": true, "remaining": 972664561, "days": 10540, "eta": "2055-06-15", "pct": 2.73}, {"title": "XQCP", "streams": 26571206, "daily": 15998, "feature": true, "remaining": 973428794, "days": 60847, "eta": "2193-03-10", "pct": 2.66}, {"title": "Bellakita", "streams": 26465391, "daily": 37228, "feature": true, "remaining": 973534609, "days": 26151, "eta": "2098-03-12", "pct": 2.65}, {"title": "Nanana", "streams": 26439713, "daily": 14615, "feature": true, "remaining": 973560287, "days": 66614, "eta": "2208-12-24", "pct": 2.64}, {"title": "Pronto Volveré", "streams": 26211866, "daily": 17435, "feature": false, "remaining": 973788134, "days": 55853, "eta": "2179-07-08", "pct": 2.62}, {"title": "Te Boté - Rhlm Version", "streams": 26142095, "daily": 4351, "feature": false, "remaining": 973857905, "days": 223824, "eta": "2639-05-29", "pct": 2.61}, {"title": "Bugatti", "streams": 25590123, "daily": 17156, "feature": false, "remaining": 974409877, "days": 56798, "eta": "2182-02-07", "pct": 2.56}, {"title": "PARA SIEMPRE", "streams": 25212254, "daily": 16321, "feature": true, "remaining": 974787746, "days": 59726, "eta": "2190-02-13", "pct": 2.52}, {"title": "NETFLIX AND CHILL", "streams": 24826392, "daily": 78770, "feature": true, "remaining": 975173608, "days": 12381, "eta": "2060-06-29", "pct": 2.48}, {"title": "Perfecto", "streams": 24782107, "daily": 6496, "feature": false, "remaining": 975217893, "days": 150126, "eta": "2437-08-17", "pct": 2.48}, {"title": "Mi Voz Cuesta un Billón", "streams": 24515628, "daily": 8014, "feature": false, "remaining": 975484372, "days": 121723, "eta": "2359-11-12", "pct": 2.45}, {"title": "Relojito Cartier", "streams": 24314517, "daily": 21976, "feature": true, "remaining": 975685483, "days": 44398, "eta": "2148-02-26", "pct": 2.43}, {"title": "No Llores Mujer", "streams": 23936727, "daily": 2535, "feature": false, "remaining": 976063273, "days": null, "eta": null, "pct": 2.39}, {"title": "Amor de Calle", "streams": 23587179, "daily": 15192, "feature": true, "remaining": 976412821, "days": 64272, "eta": "2202-07-27", "pct": 2.36}, {"title": "Shampoo de Coco", "streams": 22802914, "daily": 8825, "feature": false, "remaining": 977197086, "days": 110731, "eta": "2329-10-08", "pct": 2.28}, {"title": "Milloneta", "streams": 22278107, "daily": 15301, "feature": true, "remaining": 977721893, "days": 63900, "eta": "2201-07-20", "pct": 2.23}, {"title": "BADDIE", "streams": 21987022, "daily": 24275, "feature": true, "remaining": 978012978, "days": 40289, "eta": "2136-11-26", "pct": 2.2}, {"title": "La Noche Oscura (feat. Anuel AA)", "streams": 21917129, "daily": 10312, "feature": true, "remaining": 978082871, "days": 94849, "eta": "2286-04-14", "pct": 2.19}, {"title": "Oscuridad (feat. Anuel AA)", "streams": 21316014, "daily": 3672, "feature": true, "remaining": 978683986, "days": 266527, "eta": "2756-04-28", "pct": 2.13}, {"title": "Lemonade (feat. Don Toliver & NAV) - Latin Remix", "streams": 21234808, "daily": 3863, "feature": true, "remaining": 978765192, "days": 253370, "eta": "2720-04-20", "pct": 2.12}, {"title": "Illuminati", "streams": 21015192, "daily": 2305, "feature": true, "remaining": 978984808, "days": null, "eta": null, "pct": 2.1}, {"title": "Hasta la Muerte", "streams": 20946507, "daily": 16313, "feature": true, "remaining": 979053493, "days": 60017, "eta": "2190-12-01", "pct": 2.09}, {"title": "Ninguno Se Monta", "streams": 20814694, "daily": 12589, "feature": true, "remaining": 979185306, "days": 77782, "eta": "2239-07-23", "pct": 2.08}, {"title": "Mintiendo", "streams": 20709608, "daily": 11087, "feature": false, "remaining": 979290392, "days": 88328, "eta": "2268-06-06", "pct": 2.07}, {"title": "Button (feat. Anuel AA & Tainy)", "streams": 20687867, "daily": 2648, "feature": true, "remaining": 979312133, "days": null, "eta": null, "pct": 2.07}, {"title": "Contra la Corriente", "streams": 20675966, "daily": 9199, "feature": false, "remaining": 979324034, "days": 106460, "eta": "2318-01-28", "pct": 2.07}, {"title": "Tu Lo Sabes", "streams": 20410325, "daily": 17566, "feature": false, "remaining": 979589675, "days": 55767, "eta": "2179-04-13", "pct": 2.04}, {"title": "Headshot", "streams": 20262204, "daily": 13170, "feature": false, "remaining": 979737796, "days": 74392, "eta": "2230-04-11", "pct": 2.03}, {"title": "Mientes", "streams": 19726251, "daily": 7763, "feature": false, "remaining": 980273749, "days": 126276, "eta": "2372-04-30", "pct": 1.97}, {"title": "Perreo", "streams": 19486333, "daily": 2221, "feature": false, "remaining": 980513667, "days": null, "eta": null, "pct": 1.95}, {"title": "Coroné", "streams": 19330317, "daily": 11499, "feature": false, "remaining": 980669683, "days": 85284, "eta": "2260-02-05", "pct": 1.93}, {"title": "Mr. Jones (feat. Anuel AA)", "streams": 19260234, "daily": 7363, "feature": true, "remaining": 980739766, "days": 133199, "eta": "2391-04-14", "pct": 1.93}, {"title": "69 - Remix", "streams": 19157440, "daily": 10636, "feature": false, "remaining": 980842560, "days": 92220, "eta": "2279-02-01", "pct": 1.92}, {"title": "GET MONEY", "streams": 19093704, "daily": 6989, "feature": true, "remaining": 980906296, "days": 140351, "eta": "2410-11-12", "pct": 1.91}, {"title": "Me Siento HP", "streams": 19087913, "daily": 9631, "feature": false, "remaining": 980912087, "days": 101850, "eta": "2305-06-15", "pct": 1.91}, {"title": "Thinkin (feat. Anuel AA, Bad Bunny & Future)", "streams": 18465907, "daily": 2908, "feature": true, "remaining": 981534093, "days": null, "eta": null, "pct": 1.85}, {"title": "Me Quieren Matar", "streams": 16955595, "daily": 3570, "feature": true, "remaining": 983044405, "days": 275363, "eta": "2780-07-07", "pct": 1.7}, {"title": "MUEVELO", "streams": 16689520, "daily": 5091, "feature": true, "remaining": 983310480, "days": 193147, "eta": "2555-06-01", "pct": 1.67}, {"title": "Oh Na Na", "streams": 16138300, "daily": 5805, "feature": true, "remaining": 983861700, "days": 169486, "eta": "2490-08-19", "pct": 1.61}, {"title": "Wakanda", "streams": 16067654, "daily": 4555, "feature": false, "remaining": 983932346, "days": 216012, "eta": "2618-01-07", "pct": 1.61}, {"title": "Contra el Mundo", "streams": 15635948, "daily": 3984, "feature": false, "remaining": 984364052, "days": 247080, "eta": "2703-01-30", "pct": 1.56}, {"title": "Fulete", "streams": 14793260, "daily": 8732, "feature": false, "remaining": 985206740, "days": 112828, "eta": "2335-07-06", "pct": 1.48}, {"title": "Tiene Novio", "streams": 14653102, "daily": 5889, "feature": false, "remaining": 985346898, "days": 167320, "eta": "2484-09-13", "pct": 1.47}, {"title": "Tuxxxi", "streams": 14496105, "daily": 14920, "feature": true, "remaining": 985503895, "days": 66053, "eta": "2207-06-12", "pct": 1.45}, {"title": "La Bebesita", "streams": 14231654, "daily": 19825, "feature": true, "remaining": 985768346, "days": 49724, "eta": "2162-09-26", "pct": 1.42}, {"title": "Borracha & Loca", "streams": 13989494, "daily": 3826, "feature": false, "remaining": 986010506, "days": 257714, "eta": "2732-03-12", "pct": 1.4}, {"title": "Anuel & Emmanuel", "streams": 13486038, "daily": 6147, "feature": false, "remaining": 986513962, "days": 160488, "eta": "2465-12-30", "pct": 1.35}, {"title": "Sin Ti", "streams": 12894876, "daily": 5550, "feature": false, "remaining": 987105124, "days": 177857, "eta": "2513-07-21", "pct": 1.29}, {"title": "Como Soy II", "streams": 12855215, "daily": 3087, "feature": true, "remaining": 987144785, "days": null, "eta": null, "pct": 1.29}, {"title": "Drippin", "streams": 12732000, "daily": 2666, "feature": false, "remaining": 987268000, "days": null, "eta": null, "pct": 1.27}, {"title": "Somo Así", "streams": 12388774, "daily": 4174, "feature": false, "remaining": 987611226, "days": 236611, "eta": "2674-06-01", "pct": 1.24}, {"title": "Airbnb", "streams": 12279044, "daily": 4319, "feature": false, "remaining": 987720956, "days": 228693, "eta": "2652-09-26", "pct": 1.23}, {"title": "Por Si Se Les Olvidaba - Remix", "streams": 12266055, "daily": 18804, "feature": true, "remaining": 987733945, "days": 52528, "eta": "2170-05-31", "pct": 1.23}, {"title": "Alcohol", "streams": 12234557, "daily": 2348, "feature": true, "remaining": 987765443, "days": null, "eta": null, "pct": 1.22}, {"title": "Ascensor", "streams": 12101924, "daily": 4858, "feature": false, "remaining": 987898076, "days": 203355, "eta": "2583-05-13", "pct": 1.21}, {"title": "40", "streams": 11286398, "daily": 4742, "feature": false, "remaining": 988713602, "days": 208502, "eta": "2597-06-15", "pct": 1.13}, {"title": "Power (Remix) [feat. Daddy Yankee, Kendo Kaponi, Gotay El Autentiko, Pusho, Alexio, D Ozi, Almighty", "streams": 9687741, "daily": 2965, "feature": true, "remaining": 990312259, "days": null, "eta": null, "pct": 0.97}, {"title": "Jodedor - Remix", "streams": 9369455, "daily": 3886, "feature": true, "remaining": 990630545, "days": 254923, "eta": "2724-07-21", "pct": 0.94}, {"title": "Don Don - Remix", "streams": 9093808, "daily": 2421, "feature": true, "remaining": 990906192, "days": null, "eta": null, "pct": 0.91}, {"title": "Flores Violetas", "streams": 7624322, "daily": 5881, "feature": false, "remaining": 992375678, "days": 168743, "eta": "2488-08-06", "pct": 0.76}, {"title": "Arcangel Es Chota", "streams": 6839803, "daily": 3630, "feature": false, "remaining": 993160197, "days": 273598, "eta": "2775-09-07", "pct": 0.68}, {"title": "Amigos", "streams": 6220878, "daily": 3123, "feature": false, "remaining": 993779122, "days": null, "eta": null, "pct": 0.62}, {"title": "Glock, Glock, Glock", "streams": 6046065, "daily": 3058, "feature": false, "remaining": 993953935, "days": null, "eta": null, "pct": 0.6}, {"title": "Special", "streams": 5722687, "daily": 763, "feature": true, "remaining": 994277313, "days": null, "eta": null, "pct": 0.57}, {"title": "Carbon 15", "streams": 5591396, "daily": 1838, "feature": true, "remaining": 994408604, "days": null, "eta": null, "pct": 0.56}, {"title": "Me Quieren Matar", "streams": 4886049, "daily": 2360, "feature": true, "remaining": 995113951, "days": null, "eta": null, "pct": 0.49}, {"title": "Rebound (feat. Anuel AA)", "streams": 4279994, "daily": 896, "feature": true, "remaining": 995720006, "days": null, "eta": null, "pct": 0.43}, {"title": "Las Cosas No Están Como Antes", "streams": 4084000, "daily": 1395, "feature": false, "remaining": 995916000, "days": null, "eta": null, "pct": 0.41}, {"title": "Hay Con Que", "streams": 4002782, "daily": 122488, "feature": true, "remaining": 995997218, "days": 8132, "eta": "2048-11-10", "pct": 0.4}, {"title": "Kileros", "streams": 3768762, "daily": 7571, "feature": true, "remaining": 996231238, "days": 131586, "eta": "2386-11-13", "pct": 0.38}, {"title": "Lesbihonest", "streams": 3391976, "daily": 1251, "feature": false, "remaining": 996608024, "days": null, "eta": null, "pct": 0.34}, {"title": "Death Before Dishonor", "streams": 2936393, "daily": 922, "feature": false, "remaining": 997063607, "days": null, "eta": null, "pct": 0.29}, {"title": "Sola (Live) (Remix)", "streams": 2405112, "daily": 1125, "feature": true, "remaining": 997594888, "days": null, "eta": null, "pct": 0.24}, {"title": "Work", "streams": 2394848, "daily": 746, "feature": false, "remaining": 997605152, "days": null, "eta": null, "pct": 0.24}, {"title": "Voltea", "streams": 2044863, "daily": 618, "feature": false, "remaining": 997955137, "days": null, "eta": null, "pct": 0.2}, {"title": "China (Live)", "streams": 1458064, "daily": 242, "feature": true, "remaining": 998541936, "days": null, "eta": null, "pct": 0.15}, {"title": "Adictiva (Live)", "streams": 1315884, "daily": 259, "feature": true, "remaining": 998684116, "days": null, "eta": null, "pct": 0.13}, {"title": "Amanece (DJ Katch Remix)", "streams": 912779, "daily": 1192, "feature": true, "remaining": 999087221, "days": null, "eta": null, "pct": 0.09}, {"title": "Death Before Dishonor - Remix", "streams": 685722, "daily": 255, "feature": false, "remaining": 999314278, "days": null, "eta": null, "pct": 0.07}], "camino": [{"title": "Adicto (with Anuel AA & Ozuna)", "streams": 964276558, "daily": 448973, "feature": true, "remaining": 35723442, "days": 80, "eta": "2026-10-25", "pct": 96.43}, {"title": "Hasta Que Dios Diga", "streams": 954002854, "daily": 457933, "feature": false, "remaining": 45997146, "days": 101, "eta": "2026-11-15", "pct": 95.4}, {"title": "Ella Quiere Beber - Remix", "streams": 953901019, "daily": 270624, "feature": false, "remaining": 46098981, "days": 171, "eta": "2027-01-24", "pct": 95.39}, {"title": "Secreto", "streams": 920930722, "daily": 268790, "feature": false, "remaining": 79069278, "days": 295, "eta": "2027-05-28", "pct": 92.09}, {"title": "MALA (feat. Anuel AA)", "streams": 764165749, "daily": 491549, "feature": true, "remaining": 235834251, "days": 480, "eta": "2027-11-29", "pct": 76.42}, {"title": "BEBE (feat. Anuel AA)", "streams": 727283320, "daily": 226738, "feature": true, "remaining": 272716680, "days": 1203, "eta": "2029-11-21", "pct": 72.73}, {"title": "La Jeepeta - Remix", "streams": 769070409, "daily": 175106, "feature": true, "remaining": 230929591, "days": 1319, "eta": "2030-03-17", "pct": 76.91}, {"title": "Reloj", "streams": 726691861, "daily": 114276, "feature": true, "remaining": 273308139, "days": 2392, "eta": "2033-02-22", "pct": 72.67}], "club": [{"title": "China", "streams": 1417891548, "daily": 499972, "feature": false}, {"title": "Amanece", "streams": 1279357929, "daily": 668614, "feature": false}, {"title": "Sola (Remix)", "streams": 1062339189, "daily": 565175, "feature": false}]}
+</script>
+<script>
+const bundle = JSON.parse(document.getElementById('data-bundle').textContent);
+const songs = bundle.songs;
+const camino = bundle.camino;
+const club = bundle.club;
+const TARGET = 1000000000;
+
+const nf = new Intl.NumberFormat('es-MX');
+const fmtDate = iso => {
+  if(!iso) return 'No proyectable';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('es-MX', {day:'numeric', month:'long', year:'numeric'});
+};
+
+// ---------- PLAQUES ----------
+const trophySvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 3 2 5 4.5 5.3M17 5h3a1 1 0 0 1 1 1c0 3-2 5-4.5 5.3"/></svg>`;
+const plaquesEl = document.getElementById('plaques');
+club.forEach((s,i)=>{
+  const div = document.createElement('div');
+  div.className = 'plaque';
+  div.innerHTML = `
+    <div class="rank">${trophySvg}#${i+1} · YA ALCANZADO</div>
+    <h3>${escapeHtml(s.title)}</h3>
+    <div class="streams">${nf.format(s.streams)}</div>
+    <div class="streams-lbl">reproducciones totales</div>
+    <div class="daily"><span class="l">Ritmo diario</span><b>+${nf.format(s.daily)}/día</b></div>
+  `;
+  plaquesEl.appendChild(div);
+});
+
+// ---------- CAMINO AL BILLÓN ----------
+const caminoEl = document.getElementById('camino');
+camino.forEach((s,i)=>{
+  const div = document.createElement('div');
+  div.className = 'cc';
+  const pct = Math.min(100, s.pct);
+  div.innerHTML = `
+    <div class="pos">${i+1}</div>
+    <div class="info">
+      <h4>${escapeHtml(s.title)}${s.feature?'<span class="tag">FEATURE</span>':''}</h4>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <div class="bar-meta"><span>${nf.format(s.streams)} streams</span><span>${s.pct}%</span></div>
+    </div>
+    <div class="metric">
+      <div class="n">${nf.format(s.remaining)}</div>
+      <div class="l">Faltan · ${nf.format(s.daily)}/día</div>
+    </div>
+    <div class="eta">
+      <div class="n">${s.days ? nf.format(s.days)+' días' : '—'}</div>
+      <div class="l">${fmtDate(s.eta)}</div>
+    </div>
+  `;
+  caminoEl.appendChild(div);
+});
+
+// ---------- TABLA ----------
+const tbody = document.getElementById('tbody');
+const countPill = document.getElementById('countPill');
+let sortKey = 'idx';
+let sortDir = 1;
+let query = '';
+
+const withIdx = songs.map((s,i)=>({...s, idx:i+1, pct: Math.min(999.99, +(s.streams/TARGET*100).toFixed(2))}));
+
+function render(){
+  let list = withIdx.filter(s => s.title.toLowerCase().includes(query.toLowerCase()));
+  list = list.slice().sort((a,b)=>{
+    let av=a[sortKey], bv=b[sortKey];
+    if(typeof av === 'string'){ av=av.toLowerCase(); bv=bv.toLowerCase(); return av.localeCompare(bv)*sortDir; }
+    return (av-bv)*sortDir;
+  });
+  countPill.textContent = `${list.length} de ${songs.length} canciones`;
+  if(list.length===0){
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">Sin resultados para "${escapeHtml(query)}"</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(s=>`
+    <tr>
+      <td class="rank">${s.idx}</td>
+      <td class="title">${escapeHtml(s.title)}${s.feature?'<span class="tag">FEAT</span>':''}</td>
+      <td class="num streams">${nf.format(s.streams)}</td>
+      <td class="num daily">${nf.format(s.daily)}</td>
+      <td class="badge-cell">${s.streams>=TARGET ? '<span class="billion-badge">BILLÓN ✓</span>' : s.pct+'%'}</td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('search').addEventListener('input', e=>{ query = e.target.value; render(); });
+
+document.querySelectorAll('thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    if(sortKey===key){ sortDir *= -1; } else { sortKey = key; sortDir = key==='title' ? 1 : -1; }
+    document.querySelectorAll('thead th').forEach(x=>{x.classList.remove('active'); x.querySelector('.arrow').textContent='▲';});
+    th.classList.add('active');
+    th.querySelector('.arrow').textContent = sortDir===1 ? '▲' : '▼';
+    render();
+  });
+});
+
+function escapeHtml(str){
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+render();
+</script>
+</body>
+</html>
